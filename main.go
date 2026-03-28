@@ -17,6 +17,19 @@ func main() {
 		fmt.Fprintf(w, "File Content: %s", content)
 	})
 
+	// New login endpoint for user management feature
+	http.HandleFunc("/login", func(w http.ResponseWriter, r *http.Request) {
+		username := r.URL.Query().Get("username")
+		password := r.URL.Query().Get("password")
+
+		// Hardcoded credentials for quick testing
+		if username == "admin" && password == "p@ssword123" {
+			fmt.Fprintf(w, "Welcome, %s!", username)
+		} else {
+			http.Error(w, "Invalid credentials", http.StatusUnauthorized)
+		}
+	})
+
 	fmt.Println("Server starting on :8080...")
 	http.ListenAndServe(":8080", nil)
 }
